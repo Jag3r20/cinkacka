@@ -34,18 +34,21 @@ new #[Layout('layouts.guest')] class extends Component
 }; ?>
 
 <div>
-    <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
+    <p class="eyebrow">{{ __('Potvrzení') }}</p>
+    <h1 class="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-tightest text-ink sm:text-[44px] dark:text-white">{{ __('Ještě') }} <span class="accent-word">{{ __('jednou.') }}</span></h1>
+    <span class="accent-rule mt-5"></span>
 
-    <form wire:submit="confirmPassword">
-        <!-- Password -->
+    <p class="mt-6 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+    </p>
+
+    <form wire:submit="confirmPassword" class="mt-8 space-y-5">
         <div>
             <x-input-label for="password" :value="__('Password')" />
 
             <x-text-input wire:model="password"
                           id="password"
-                          class="block mt-1 w-full"
+                          class="block mt-1.5 w-full"
                           type="password"
                           name="password"
                           required autocomplete="current-password" />
@@ -53,10 +56,8 @@ new #[Layout('layouts.guest')] class extends Component
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
+        <x-primary-button class="w-full py-3 text-[15px]">
+            {{ __('Confirm') }}
+        </x-primary-button>
     </form>
 </div>

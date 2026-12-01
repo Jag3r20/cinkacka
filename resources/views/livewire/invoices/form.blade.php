@@ -169,12 +169,11 @@ new class extends Component
     }
 }; ?>
 
-<form wire:submit="save" class="space-y-6">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<form wire:submit="save" class="space-y-8">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div class="sm:col-span-2">
             <x-input-label for="client_id" :value="__('Klient')" />
-            <select wire:model="client_id" id="client_id" required
-                class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <select wire:model="client_id" id="client_id" required class="field mt-1.5 w-full">
                 <option value="">{{ __('— vyberte klienta —') }}</option>
                 @foreach ($this->clients as $client)
                     <option value="{{ $client->id }}">{{ $client->name }}</option>
@@ -182,39 +181,38 @@ new class extends Component
             </select>
             <x-input-error :messages="$errors->get('client_id')" class="mt-2" />
             @if ($this->clients->isEmpty())
-                <p class="text-sm text-gray-500 mt-1">
+                <p class="mt-1.5 text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Nemáte žádné klienty.') }}
-                    <a href="{{ route('clients.create') }}" wire:navigate class="text-indigo-600 hover:underline">{{ __('Vytvořit klienta') }}</a>
+                    <a href="{{ route('clients.create') }}" wire:navigate class="link">{{ __('Vytvořit klienta') }}</a>
                 </p>
             @endif
         </div>
 
         <div>
             <x-input-label for="variable_symbol" :value="__('Variabilní symbol')" />
-            <x-text-input wire:model="variable_symbol" id="variable_symbol" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="variable_symbol" id="variable_symbol" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="issue_date" :value="__('Datum vystavení')" />
-            <x-text-input wire:model="issue_date" id="issue_date" class="block mt-1 w-full" type="date" required />
+            <x-text-input wire:model="issue_date" id="issue_date" class="block mt-1.5 w-full" type="date" required />
             <x-input-error :messages="$errors->get('issue_date')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="due_date" :value="__('Datum splatnosti')" />
-            <x-text-input wire:model="due_date" id="due_date" class="block mt-1 w-full" type="date" required />
+            <x-text-input wire:model="due_date" id="due_date" class="block mt-1.5 w-full" type="date" required />
             <x-input-error :messages="$errors->get('due_date')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="currency" :value="__('Měna')" />
-            <x-text-input wire:model="currency" id="currency" class="block mt-1 w-full" type="text" maxlength="3" required />
+            <x-text-input wire:model="currency" id="currency" class="block mt-1.5 w-full" type="text" maxlength="3" required />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="payment_method" :value="__('Způsob platby')" />
-            <select wire:model="payment_method" id="payment_method"
-                class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <select wire:model="payment_method" id="payment_method" class="field mt-1.5 w-full">
                 @foreach (\App\Enums\PaymentMethod::cases() as $case)
                     <option value="{{ $case->value }}">{{ $case->label() }}</option>
                 @endforeach
@@ -223,60 +221,55 @@ new class extends Component
     </div>
 
     <div>
-        <div class="flex items-center justify-between mb-2">
-            <h3 class="font-semibold text-gray-800 dark:text-gray-200">{{ __('Položky') }}</h3>
-            <button type="button" wire:click="addItem" class="text-sm text-indigo-600 hover:underline">
+        <div class="mb-3 flex items-center justify-between">
+            <h3 class="section-title">{{ __('Položky') }}</h3>
+            <button type="button" wire:click="addItem" class="link text-sm">
                 {{ __('+ Přidat položku') }}
             </button>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-                <thead class="text-xs uppercase text-gray-500 dark:text-gray-400 border-b dark:border-gray-700">
+        <div class="-mx-6 overflow-x-auto sm:-mx-8">
+            <table class="data-table">
+                <thead>
                     <tr>
-                        <th class="py-2 pr-2">{{ __('Popis') }}</th>
-                        <th class="py-2 pr-2 w-20">{{ __('Množ.') }}</th>
-                        <th class="py-2 pr-2 w-20">{{ __('MJ') }}</th>
-                        <th class="py-2 pr-2 w-28">{{ __('Cena/MJ') }}</th>
-                        <th class="py-2 pr-2 w-24">{{ __('DPH %') }}</th>
-                        <th class="py-2 pr-2 w-28 text-right">{{ __('Celkem') }}</th>
-                        <th class="py-2 pr-2 w-8"></th>
+                        <th>{{ __('Popis') }}</th>
+                        <th class="w-20">{{ __('Množ.') }}</th>
+                        <th class="w-20">{{ __('MJ') }}</th>
+                        <th class="w-28">{{ __('Cena/MJ') }}</th>
+                        <th class="w-24">{{ __('DPH %') }}</th>
+                        <th class="w-28 text-right">{{ __('Celkem') }}</th>
+                        <th class="w-8"></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y dark:divide-gray-700">
+                <tbody>
                     @foreach ($items as $index => $item)
                         <tr wire:key="item-{{ $index }}">
-                            <td class="py-2 pr-2">
-                                <input type="text" wire:model="items.{{ $index }}.description"
-                                    class="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm text-sm">
+                            <td>
+                                <input type="text" wire:model="items.{{ $index }}.description" class="field py-2 text-sm">
                                 <x-input-error :messages="$errors->get('items.'.$index.'.description')" class="mt-1" />
                             </td>
-                            <td class="py-2 pr-2">
-                                <input type="number" step="0.01" wire:model="items.{{ $index }}.quantity"
-                                    class="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm text-sm">
+                            <td>
+                                <input type="number" step="0.01" wire:model="items.{{ $index }}.quantity" class="field py-2 text-sm">
                             </td>
-                            <td class="py-2 pr-2">
-                                <input type="text" wire:model="items.{{ $index }}.unit"
-                                    class="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm text-sm">
+                            <td>
+                                <input type="text" wire:model="items.{{ $index }}.unit" class="field py-2 text-sm">
                             </td>
-                            <td class="py-2 pr-2">
-                                <input type="number" step="0.01" wire:model="items.{{ $index }}.unit_price"
-                                    class="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm text-sm">
+                            <td>
+                                <input type="number" step="0.01" wire:model="items.{{ $index }}.unit_price" class="field py-2 text-sm">
                             </td>
-                            <td class="py-2 pr-2">
-                                <input type="number" step="0.01" wire:model="items.{{ $index }}.vat_rate"
-                                    class="block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm text-sm">
+                            <td>
+                                <input type="number" step="0.01" wire:model="items.{{ $index }}.vat_rate" class="field py-2 text-sm">
                             </td>
-                            <td class="py-2 pr-2 text-right whitespace-nowrap text-gray-700 dark:text-gray-300">
+                            <td class="num strong whitespace-nowrap">
                                 @php
                                     $lineSubtotal = round((float) ($item['quantity'] ?? 0) * (float) ($item['unit_price'] ?? 0), 2);
                                     $lineTotal = round($lineSubtotal + ($lineSubtotal * ((float) ($item['vat_rate'] ?? 0) / 100)), 2);
                                 @endphp
                                 {{ number_format($lineTotal, 2, ',', ' ') }}
                             </td>
-                            <td class="py-2 pr-2 text-right">
+                            <td class="text-right">
                                 @if (count($items) > 1)
-                                    <button type="button" wire:click="removeItem({{ $index }})" class="text-red-600 hover:underline text-sm">
+                                    <button type="button" wire:click="removeItem({{ $index }})" class="row-action-danger px-2 py-1 text-sm" aria-label="{{ __('Odebrat položku') }}">
                                         &times;
                                     </button>
                                 @endif
@@ -290,38 +283,36 @@ new class extends Component
     </div>
 
     <div class="flex justify-end">
-        <dl class="w-full max-w-xs space-y-1 text-sm">
-            <div class="flex justify-between">
-                <dt class="text-gray-500">{{ __('Základ') }}</dt>
-                <dd class="text-gray-900 dark:text-gray-100">{{ number_format($this->totals['subtotal'], 2, ',', ' ') }} {{ $currency }}</dd>
+        <dl class="card-dark w-full max-w-xs space-y-2 p-6 text-sm">
+            <div class="relative flex justify-between">
+                <dt class="text-brand-200">{{ __('Základ') }}</dt>
+                <dd class="tabular-nums text-white">{{ number_format($this->totals['subtotal'], 2, ',', ' ') }} {{ $currency }}</dd>
             </div>
-            <div class="flex justify-between">
-                <dt class="text-gray-500">{{ __('DPH') }}</dt>
-                <dd class="text-gray-900 dark:text-gray-100">{{ number_format($this->totals['vat'], 2, ',', ' ') }} {{ $currency }}</dd>
+            <div class="relative flex justify-between">
+                <dt class="text-brand-200">{{ __('DPH') }}</dt>
+                <dd class="tabular-nums text-white">{{ number_format($this->totals['vat'], 2, ',', ' ') }} {{ $currency }}</dd>
             </div>
-            <div class="flex justify-between font-semibold text-base border-t dark:border-gray-700 pt-1">
-                <dt>{{ __('Celkem') }}</dt>
-                <dd>{{ number_format($this->totals['total'], 2, ',', ' ') }} {{ $currency }}</dd>
+            <div class="relative mt-2 flex items-end justify-between border-t border-white/15 pt-4">
+                <dt class="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-200">{{ __('Celkem') }}</dt>
+                <dd class="font-display text-2xl font-semibold tracking-tight tabular-nums text-white">{{ number_format($this->totals['total'], 2, ',', ' ') }} {{ $currency }}</dd>
             </div>
         </dl>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
             <x-input-label for="note" :value="__('Poznámka na faktuře')" />
-            <textarea wire:model="note" id="note" rows="2"
-                class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+            <textarea wire:model="note" id="note" rows="2" class="field mt-1.5 w-full"></textarea>
         </div>
         <div>
             <x-input-label for="footer_note" :value="__('Patička (např. nejsem plátce DPH)')" />
-            <textarea wire:model="footer_note" id="footer_note" rows="2"
-                class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+            <textarea wire:model="footer_note" id="footer_note" rows="2" class="field mt-1.5 w-full"></textarea>
         </div>
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-5 border-t border-gray-100 pt-6 dark:border-night-line">
         <x-primary-button>{{ __('Uložit') }}</x-primary-button>
-        <a href="{{ route('invoices.index') }}" wire:navigate class="text-sm text-gray-600 dark:text-gray-400 hover:underline">
+        <a href="{{ route('invoices.index') }}" wire:navigate class="link-muted">
             {{ __('Zpět na seznam') }}
         </a>
     </div>

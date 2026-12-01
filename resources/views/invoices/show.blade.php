@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Faktura') }} {{ $invoice->number }}
-        </h2>
+        <x-page-header :eyebrow="__('Faktura')">
+            {{ $invoice->number }}
+        </x-page-header>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
+    <div class="py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card overflow-hidden p-6 sm:p-8">
                 <livewire:invoices.show :invoice="$invoice" />
             </div>
         </div>

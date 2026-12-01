@@ -65,16 +65,20 @@ new class extends Component
 }; ?>
 
 <div>
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-3">
-            <input
-                type="search"
-                wire:model.live.debounce.300ms="search"
-                placeholder="{{ __('Hledat číslo faktury nebo klienta...') }}"
-                class="w-64 rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
-            >
+            <label class="relative">
+                <span class="sr-only">{{ __('Hledat') }}</span>
+                <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+                <input
+                    type="search"
+                    wire:model.live.debounce.300ms="search"
+                    placeholder="{{ __('Hledat číslo faktury nebo klienta...') }}"
+                    class="field field-pill w-72 ps-11"
+                >
+            </label>
 
-            <select wire:model.live="status" class="rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <select wire:model.live="status" class="field field-pill pe-10 ps-4" aria-label="{{ __('Stav') }}">
                 <option value="">{{ __('Všechny stavy') }}</option>
                 @foreach ($this->statuses() as $case)
                     <option value="{{ $case->value }}">{{ $case->label() }}</option>
@@ -82,75 +86,67 @@ new class extends Component
             </select>
         </div>
 
-        <a href="{{ route('invoices.create') }}" wire:navigate
-           class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500 shrink-0">
+        <a href="{{ route('invoices.create') }}" wire:navigate class="btn-primary shrink-0">
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
             {{ __('Nová faktura') }}
         </a>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
-            <thead class="text-xs uppercase text-gray-500 dark:text-gray-400 border-b dark:border-gray-700">
+    <div class="-mx-6 overflow-x-auto sm:-mx-8">
+        <table class="data-table">
+            <thead>
                 <tr>
-                    <th class="py-2 pr-4">{{ __('Číslo') }}</th>
-                    <th class="py-2 pr-4">{{ __('Klient') }}</th>
-                    <th class="py-2 pr-4">{{ __('Vystaveno') }}</th>
-                    <th class="py-2 pr-4">{{ __('Splatnost') }}</th>
-                    <th class="py-2 pr-4 text-right">{{ __('Celkem') }}</th>
-                    <th class="py-2 pr-4">{{ __('Stav') }}</th>
-                    <th class="py-2 pr-4"></th>
+                    <th>{{ __('Číslo') }}</th>
+                    <th>{{ __('Klient') }}</th>
+                    <th>{{ __('Vystaveno') }}</th>
+                    <th>{{ __('Splatnost') }}</th>
+                    <th class="text-right">{{ __('Celkem') }}</th>
+                    <th>{{ __('Stav') }}</th>
+                    <th><span class="sr-only">{{ __('Akce') }}</span></th>
                 </tr>
             </thead>
-            <tbody class="divide-y dark:divide-gray-700">
+            <tbody>
                 @forelse ($this->invoices as $invoice)
                     <tr wire:key="invoice-{{ $invoice->id }}">
-                        <td class="py-3 pr-4 font-medium text-gray-900 dark:text-gray-100">
-                            <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="hover:underline">
+                        <td class="strong">
+                            <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="hover:text-brand-600 hover:underline underline-offset-4 dark:hover:text-brand-300">
                                 {{ $invoice->number }}
                             </a>
                         </td>
-                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-400">{{ $invoice->client->name }}</td>
-                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-400">{{ $invoice->issue_date->format('d.m.Y') }}</td>
-                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-400">{{ $invoice->due_date->format('d.m.Y') }}</td>
-                        <td class="py-3 pr-4 text-right text-gray-900 dark:text-gray-100">
+                        <td>{{ $invoice->client->name }}</td>
+                        <td class="tabular-nums">{{ $invoice->issue_date->format('d.m.Y') }}</td>
+                        <td class="tabular-nums">{{ $invoice->due_date->format('d.m.Y') }}</td>
+                        <td class="num strong">
                             {{ number_format((float) $invoice->total, 2, ',', ' ') }} {{ $invoice->currency }}
                         </td>
-                        <td class="py-3 pr-4">
+                        <td>
                             @php($isOverdue = $invoice->isOverdue())
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
-                                @if($isOverdue) bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200
-                                @else
-                                    @switch($invoice->status)
-                                        @case(\App\Enums\InvoiceStatus::Paid) bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 @break
-                                        @case(\App\Enums\InvoiceStatus::Sent) bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 @break
-                                        @case(\App\Enums\InvoiceStatus::Cancelled) bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300 @break
-                                        @default bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300
-                                    @endswitch
-                                @endif
-                            ">
+                            <x-status-badge :tone="$isOverdue ? 'overdue' : $invoice->status->value">
                                 {{ $isOverdue ? __('Po splatnosti') : $invoice->status->label() }}
-                            </span>
+                            </x-status-badge>
                         </td>
-                        <td class="py-3 pr-4 text-right space-x-3 whitespace-nowrap">
-                            @if ($invoice->status !== \App\Enums\InvoiceStatus::Paid)
-                                <button type="button" wire:click="markAsPaid({{ $invoice->id }})" class="text-green-600 hover:underline">
-                                    {{ __('Zaplaceno') }}
+                        <td>
+                            <div class="flex items-center justify-end gap-1 whitespace-nowrap">
+                                @if ($invoice->status !== \App\Enums\InvoiceStatus::Paid)
+                                    <button type="button" wire:click="markAsPaid({{ $invoice->id }})" class="row-action-success">
+                                        {{ __('Zaplaceno') }}
+                                    </button>
+                                @endif
+                                <a href="{{ route('invoices.pdf', $invoice) }}" target="_blank" class="row-action-brand">PDF</a>
+                                <button
+                                    type="button"
+                                    wire:click="delete({{ $invoice->id }})"
+                                    wire:confirm="{{ __('Opravdu smazat tuto fakturu?') }}"
+                                    class="row-action-danger"
+                                >
+                                    {{ __('Smazat') }}
                                 </button>
-                            @endif
-                            <a href="{{ route('invoices.pdf', $invoice) }}" target="_blank" class="text-indigo-600 hover:underline">PDF</a>
-                            <button
-                                type="button"
-                                wire:click="delete({{ $invoice->id }})"
-                                wire:confirm="{{ __('Opravdu smazat tuto fakturu?') }}"
-                                class="text-red-600 hover:underline"
-                            >
-                                {{ __('Smazat') }}
-                            </button>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="py-6 text-center text-gray-500">
+                        <td colspan="7" class="py-16 text-center text-gray-500 dark:text-gray-400">
                             {{ __('Žádné faktury.') }}
                         </td>
                     </tr>
@@ -159,7 +155,7 @@ new class extends Component
         </table>
     </div>
 
-    <div class="mt-4">
+    <div class="mt-6">
         {{ $this->invoices->links() }}
     </div>
 </div>

@@ -65,72 +65,71 @@ new class extends Component
 }; ?>
 
 <form wire:submit="save" class="space-y-6">
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div class="sm:col-span-2">
             <x-input-label for="name" :value="__('Název / jméno')" />
-            <x-text-input wire:model="name" id="name" class="block mt-1 w-full" type="text" required autofocus />
+            <x-text-input wire:model="name" id="name" class="block mt-1.5 w-full" type="text" required autofocus />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="ico" :value="__('IČO')" />
-            <x-text-input wire:model="ico" id="ico" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="ico" id="ico" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('ico')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="dic" :value="__('DIČ')" />
-            <x-text-input wire:model="dic" id="dic" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="dic" id="dic" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('dic')" class="mt-2" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="address_street" :value="__('Ulice a číslo')" />
-            <x-text-input wire:model="address_street" id="address_street" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_street" id="address_street" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('address_street')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="address_city" :value="__('Město')" />
-            <x-text-input wire:model="address_city" id="address_city" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_city" id="address_city" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('address_city')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="address_zip" :value="__('PSČ')" />
-            <x-text-input wire:model="address_zip" id="address_zip" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_zip" id="address_zip" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('address_zip')" class="mt-2" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="address_country" :value="__('Země')" />
-            <x-text-input wire:model="address_country" id="address_country" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_country" id="address_country" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('address_country')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('E-mail')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" />
+            <x-text-input wire:model="email" id="email" class="block mt-1.5 w-full" type="email" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="phone" :value="__('Telefon')" />
-            <x-text-input wire:model="phone" id="phone" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="phone" id="phone" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('phone')" class="mt-2" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="note" :value="__('Interní poznámka')" />
-            <textarea wire:model="note" id="note" rows="3"
-                class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+            <textarea wire:model="note" id="note" rows="3" class="field mt-1.5 w-full"></textarea>
             <x-input-error :messages="$errors->get('note')" class="mt-2" />
         </div>
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-5 border-t border-gray-100 pt-6 dark:border-night-line">
         <x-primary-button>{{ __('Uložit') }}</x-primary-button>
-        <a href="{{ route('clients.index') }}" wire:navigate class="text-sm text-gray-600 dark:text-gray-400 hover:underline">
+        <a href="{{ route('clients.index') }}" wire:navigate class="link-muted">
             {{ __('Zpět na seznam') }}
         </a>
     </div>

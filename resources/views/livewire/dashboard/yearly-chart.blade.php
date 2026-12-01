@@ -163,34 +163,41 @@ new class extends Component
     }
 }; ?>
 
-<div class="viz-root" style="--series-1:#2a78d6;--series-2:#eb6834;--grid:#e5e7eb;--text-muted:#6b7280;">
+<div class="viz-root" style="--series-1:#2a78d6;--series-2:#eb6834;--grid:#E2E5F0;--text-muted:#656C8F;">
     <style>
         @media (prefers-color-scheme: dark) {
-            .viz-root { --series-1:#3987e5; --series-2:#d95926; --grid:#374151; --text-muted:#9ca3af; }
+            .viz-root { --series-1:#3987e5; --series-2:#d95926; --grid:#2A3175; --text-muted:#9CA3C2; }
         }
     </style>
 
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-        <div class="flex items-center gap-4 text-sm">
-            <span class="inline-flex items-center gap-1.5">
-                <span class="inline-block w-3 h-3 rounded-sm" style="background-color: var(--series-1)"></span>
-                {{ __('Příjmy') }}
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-                <span class="inline-block w-3 h-3 rounded-sm" style="background-color: var(--series-2)"></span>
-                {{ __('Náklady') }}
-            </span>
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="eyebrow">{{ __('Rok v kostce') }}</p>
+            <h3 class="section-title mt-2">{{ __('Příjmy a náklady') }}</h3>
         </div>
 
-        <select wire:model.live="year" class="text-sm rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-            @foreach ($this->availableYears as $y)
-                <option value="{{ $y }}">{{ $y }}</option>
-            @endforeach
-        </select>
+        <div class="flex flex-wrap items-center gap-5">
+            <div class="flex items-center gap-4 text-sm font-medium text-gray-600 dark:text-gray-300">
+                <span class="inline-flex items-center gap-2">
+                    <span class="inline-block h-2.5 w-2.5 rounded-full" style="background-color: var(--series-1)"></span>
+                    {{ __('Příjmy') }}
+                </span>
+                <span class="inline-flex items-center gap-2">
+                    <span class="inline-block h-2.5 w-2.5 rounded-full" style="background-color: var(--series-2)"></span>
+                    {{ __('Náklady') }}
+                </span>
+            </div>
+
+            <select wire:model.live="year" class="field field-pill py-2 pe-10 ps-4 font-semibold" aria-label="{{ __('Rok') }}">
+                @foreach ($this->availableYears as $y)
+                    <option value="{{ $y }}">{{ $y }}</option>
+                @endforeach
+            </select>
+        </div>
     </div>
 
-    <svg viewBox="0 0 {{ $this->chart['width'] }} {{ $this->chart['height'] }}" class="w-full h-auto" role="img" aria-label="{{ __('Příjmy a náklady po měsících za rok :year', ['year' => $year]) }}">
-        <line x1="{{ $this->chart['padLeft'] }}" y1="{{ $this->chart['top'] }}" x2="{{ $this->chart['width'] - $this->chart['padRight'] }}" y2="{{ $this->chart['top'] }}" stroke="var(--grid)" stroke-width="1" />
+    <svg viewBox="0 0 {{ $this->chart['width'] }} {{ $this->chart['height'] }}" class="w-full h-auto" role="img" font-family="Inter, ui-sans-serif, system-ui, sans-serif" aria-label="{{ __('Příjmy a náklady po měsících za rok :year', ['year' => $year]) }}">
+        <line x1="{{ $this->chart['padLeft'] }}" y1="{{ $this->chart['top'] }}" x2="{{ $this->chart['width'] - $this->chart['padRight'] }}" y2="{{ $this->chart['top'] }}" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 4" />
         <text x="{{ $this->chart['padLeft'] - 8 }}" y="{{ $this->chart['top'] + 4 }}" text-anchor="end" font-size="10" fill="var(--text-muted)">{{ $this->formatMoney($this->chart['niceMax']) }}</text>
 
         <line x1="{{ $this->chart['padLeft'] }}" y1="{{ $this->chart['baseline'] }}" x2="{{ $this->chart['width'] - $this->chart['padRight'] }}" y2="{{ $this->chart['baseline'] }}" stroke="var(--grid)" stroke-width="1" />
@@ -207,18 +214,19 @@ new class extends Component
         @endforeach
     </svg>
 
-    <div class="grid grid-cols-3 gap-4 mt-4 text-sm border-t dark:border-gray-700 pt-4">
-        <div>
-            <p class="text-gray-500">{{ __('Příjmy celkem') }}</p>
-            <p class="font-semibold text-gray-900 dark:text-gray-100">{{ $this->formatMoney($this->totals['income']) }} Kč</p>
+    <div class="card-dark mt-8 grid grid-cols-1 gap-6 p-6 sm:grid-cols-3 sm:p-8">
+        <div aria-hidden="true" class="ornament-dots pointer-events-none absolute -right-6 -top-6 h-40 w-40 text-white/15 [mask-image:radial-gradient(circle,black_30%,transparent_70%)]"></div>
+        <div class="relative">
+            <p class="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-200">{{ __('Příjmy celkem') }}</p>
+            <p class="mt-3 font-display text-3xl font-semibold tracking-tight tabular-nums text-white">{{ $this->formatMoney($this->totals['income']) }} Kč</p>
         </div>
-        <div>
-            <p class="text-gray-500">{{ __('Náklady celkem') }}</p>
-            <p class="font-semibold text-gray-900 dark:text-gray-100">{{ $this->formatMoney($this->totals['expense']) }} Kč</p>
+        <div class="relative">
+            <p class="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-200">{{ __('Náklady celkem') }}</p>
+            <p class="mt-3 font-display text-3xl font-semibold tracking-tight tabular-nums text-white">{{ $this->formatMoney($this->totals['expense']) }} Kč</p>
         </div>
-        <div>
-            <p class="text-gray-500">{{ __('Zisk') }}</p>
-            <p class="font-semibold {{ $this->totals['profit'] >= 0 ? 'text-green-600' : 'text-red-600' }}">{{ $this->formatMoney($this->totals['profit']) }} Kč</p>
+        <div class="relative">
+            <p class="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-200">{{ __('Zisk') }}</p>
+            <p class="mt-3 font-display text-3xl font-semibold tracking-tight tabular-nums {{ $this->totals['profit'] >= 0 ? 'text-emerald-300' : 'text-red-300' }}">{{ $this->formatMoney($this->totals['profit']) }} Kč</p>
         </div>
     </div>
 </div>

@@ -37,25 +37,31 @@ new #[Layout('layouts.guest')] class extends Component
 }; ?>
 
 <div>
-    <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+    <p class="eyebrow">Obnova hesla</p>
+    <h1 class="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-tightest text-ink sm:text-[44px] dark:text-white">Zapomenuté <span class="accent-word">heslo?</span></h1>
+    <span class="accent-rule mt-5"></span>
+
+    <p class="mt-6 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
         {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+    </p>
 
     <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-auth-session-status class="mt-6" :status="session('status')" />
 
-    <form wire:submit="sendPasswordResetLink">
+    <form wire:submit="sendPasswordResetLink" class="mt-6 space-y-5">
         <!-- Email Address -->
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" name="email" required autofocus />
+            <x-text-input wire:model="email" id="email" class="block mt-1.5 w-full" type="email" name="email" required autofocus />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
+        <x-primary-button class="w-full py-3 text-[15px]">
+            {{ __('Email Password Reset Link') }}
+        </x-primary-button>
     </form>
+
+    <p class="mt-6 text-center text-sm">
+        <a href="{{ route('login') }}" wire:navigate class="link-muted">&larr; {{ __('Log in') }}</a>
+    </p>
 </div>

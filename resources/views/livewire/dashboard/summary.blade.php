@@ -39,57 +39,62 @@ new class extends Component
     }
 }; ?>
 
-<div class="space-y-6">
-    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
-            <p class="text-sm text-gray-500">{{ __('Nezaplacené faktury') }}</p>
-            <p class="text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ $this->stats['unpaid_count'] }}</p>
-            <p class="text-sm text-gray-500">{{ number_format((float) $this->stats['unpaid_total'], 2, ',', ' ') }} CZK</p>
+<div class="space-y-8">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card-soft p-6">
+            <p class="eyebrow">{{ __('Nezaplacené faktury') }}</p>
+            <p class="mt-4 font-display text-4xl font-semibold tracking-tightest text-ink dark:text-white">{{ $this->stats['unpaid_count'] }}</p>
+            <p class="mt-1 text-sm tabular-nums text-gray-500 dark:text-gray-400">{{ number_format((float) $this->stats['unpaid_total'], 2, ',', ' ') }} CZK</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
-            <p class="text-sm text-gray-500">{{ __('Po splatnosti') }}</p>
-            <p class="text-2xl font-semibold text-red-600">{{ $this->stats['overdue_count'] }}</p>
+        <div class="card-soft p-6">
+            <p class="eyebrow">{{ __('Po splatnosti') }}</p>
+            <p class="mt-4 font-display text-4xl font-semibold tracking-tightest text-red-600 dark:text-red-400">{{ $this->stats['overdue_count'] }}</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
-            <p class="text-sm text-gray-500">{{ __('Zaplaceno tento měsíc') }}</p>
-            <p class="text-2xl font-semibold text-green-600">{{ number_format((float) $this->stats['paid_this_month'], 2, ',', ' ') }} CZK</p>
+        <div class="card-soft p-6">
+            <p class="eyebrow">{{ __('Zaplaceno tento měsíc') }}</p>
+            <p class="mt-4 font-display text-2xl font-semibold tracking-tight tabular-nums text-emerald-700 dark:text-emerald-300">{{ number_format((float) $this->stats['paid_this_month'], 2, ',', ' ') }} CZK</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
-            <p class="text-sm text-gray-500">{{ __('Náklady tento měsíc') }}</p>
-            <p class="text-2xl font-semibold text-orange-600">{{ number_format((float) $this->stats['expenses_this_month'], 2, ',', ' ') }} CZK</p>
+        <div class="card-soft p-6">
+            <p class="eyebrow">{{ __('Náklady tento měsíc') }}</p>
+            <p class="mt-4 font-display text-2xl font-semibold tracking-tight tabular-nums text-orange-700 dark:text-orange-300">{{ number_format((float) $this->stats['expenses_this_month'], 2, ',', ' ') }} CZK</p>
         </div>
     </div>
 
-    <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="font-semibold text-gray-800 dark:text-gray-200">{{ __('Poslední faktury') }}</h3>
-            <a href="{{ route('invoices.index') }}" wire:navigate class="text-sm text-indigo-600 hover:underline">
-                {{ __('Zobrazit vše') }}
+    <div class="card overflow-hidden">
+        <div class="flex items-end justify-between gap-4 px-6 pb-5 pt-6 sm:px-8">
+            <div>
+                <p class="eyebrow">{{ __('Aktivita') }}</p>
+                <h3 class="section-title mt-2">{{ __('Poslední faktury') }}</h3>
+            </div>
+            <a href="{{ route('invoices.index') }}" wire:navigate class="link text-sm">
+                {{ __('Zobrazit vše') }} &rarr;
             </a>
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-                <tbody class="divide-y dark:divide-gray-700">
+            <table class="data-table">
+                <tbody>
                     @forelse ($this->recentInvoices as $invoice)
                         <tr wire:key="recent-{{ $invoice->id }}">
-                            <td class="py-2 pr-4">
-                                <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="hover:underline font-medium text-gray-900 dark:text-gray-100">
+                            <td class="strong">
+                                <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="hover:text-brand-600 hover:underline underline-offset-4 dark:hover:text-brand-300">
                                     {{ $invoice->number }}
                                 </a>
                             </td>
-                            <td class="py-2 pr-4 text-gray-600 dark:text-gray-400">{{ $invoice->client->name }}</td>
-                            <td class="py-2 pr-4 text-gray-600 dark:text-gray-400">{{ $invoice->issue_date->format('d.m.Y') }}</td>
-                            <td class="py-2 pr-4 text-right text-gray-900 dark:text-gray-100">
+                            <td>{{ $invoice->client->name }}</td>
+                            <td class="tabular-nums">{{ $invoice->issue_date->format('d.m.Y') }}</td>
+                            <td class="num strong">
                                 {{ number_format((float) $invoice->total, 2, ',', ' ') }} {{ $invoice->currency }}
                             </td>
-                            <td class="py-2 pr-4">{{ $invoice->status->label() }}</td>
+                            <td class="text-right">
+                                <x-status-badge :tone="$invoice->status->value">{{ $invoice->status->label() }}</x-status-badge>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td class="py-6 text-center text-gray-500">
+                            <td class="py-12 text-center text-gray-500 dark:text-gray-400">
                                 {{ __('Zatím žádné faktury.') }}
-                                <a href="{{ route('invoices.create') }}" wire:navigate class="text-indigo-600 hover:underline">{{ __('Vytvořit první fakturu') }}</a>
+                                <a href="{{ route('invoices.create') }}" wire:navigate class="link">{{ __('Vytvořit první fakturu') }}</a>
                             </td>
                         </tr>
                     @endforelse

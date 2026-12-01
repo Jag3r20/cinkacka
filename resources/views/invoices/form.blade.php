@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+        <x-page-header :eyebrow="__('Fakturace')">
             {{ isset($invoice) ? __('Upravit fakturu') : __('Nová faktura') }}
-        </h2>
+        </x-page-header>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
+    <div class="py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card p-6 sm:p-8">
                 <livewire:invoices.form :invoice="$invoice ?? null" />
             </div>
         </div>

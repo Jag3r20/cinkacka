@@ -36,109 +36,101 @@ new class extends Component
     }
 }; ?>
 
-<div class="space-y-6">
+<div class="space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
             @php($isOverdue = $invoice->isOverdue())
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
-                @if($isOverdue) bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200
-                @else
-                    @switch($invoice->status)
-                        @case(\App\Enums\InvoiceStatus::Paid) bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 @break
-                        @case(\App\Enums\InvoiceStatus::Sent) bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 @break
-                        @case(\App\Enums\InvoiceStatus::Cancelled) bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300 @break
-                        @default bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300
-                    @endswitch
-                @endif
-            ">
+            <x-status-badge :tone="$isOverdue ? 'overdue' : $invoice->status->value" class="px-3 py-1.5 text-[13px]">
                 {{ $isOverdue ? __('Po splatnosti') : $invoice->status->label() }}
-            </span>
+            </x-status-badge>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2">
             @if ($invoice->status === \App\Enums\InvoiceStatus::Draft)
-                <a href="{{ route('invoices.edit', $invoice) }}" wire:navigate class="text-sm text-indigo-600 hover:underline">
+                <a href="{{ route('invoices.edit', $invoice) }}" wire:navigate class="btn-secondary btn-sm">
                     {{ __('Upravit') }}
                 </a>
-                <button type="button" wire:click="markAsSent" class="text-sm text-blue-600 hover:underline">
+                <button type="button" wire:click="markAsSent" class="btn-secondary btn-sm">
                     {{ __('Oznacit jako vystavenou') }}
                 </button>
             @endif
 
             @if ($invoice->status !== \App\Enums\InvoiceStatus::Paid && $invoice->status !== \App\Enums\InvoiceStatus::Cancelled)
-                <button type="button" wire:click="markAsPaid" class="text-sm text-green-600 hover:underline">
+                <button type="button" wire:click="markAsPaid" class="btn-secondary btn-sm border-emerald-300 text-emerald-800 hover:border-emerald-600 dark:border-emerald-500/40 dark:text-emerald-300">
                     {{ __('Oznacit jako zaplacenou') }}
                 </button>
-                <button type="button" wire:click="cancel" wire:confirm="{{ __('Opravdu zrušit tuto fakturu?') }}" class="text-sm text-red-600 hover:underline">
+                <button type="button" wire:click="cancel" wire:confirm="{{ __('Opravdu zrušit tuto fakturu?') }}" class="row-action-danger px-4 py-2 text-[13px]">
                     {{ __('Zrušit') }}
                 </button>
             @endif
 
-            <a href="{{ route('invoices.pdf', $invoice) }}" target="_blank"
-               class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">
+            <a href="{{ route('invoices.pdf', $invoice) }}" target="_blank" class="btn-primary btn-sm">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12"/></svg>
                 {{ __('Stáhnout PDF') }}
             </a>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div>
-            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">{{ __('Klient') }}</h3>
-            <p class="text-gray-900 dark:text-gray-100 font-medium">{{ $invoice->client->name }}</p>
-            @if ($invoice->client->address_street)
-                <p class="text-gray-600 dark:text-gray-400 text-sm">{{ $invoice->client->address_street }}</p>
-            @endif
-            @if ($invoice->client->address_city || $invoice->client->address_zip)
-                <p class="text-gray-600 dark:text-gray-400 text-sm">{{ $invoice->client->address_zip }} {{ $invoice->client->address_city }}</p>
-            @endif
-            @if ($invoice->client->ico)
-                <p class="text-gray-600 dark:text-gray-400 text-sm">{{ __('IČO') }}: {{ $invoice->client->ico }}</p>
-            @endif
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="card-soft p-6">
+            <p class="eyebrow mb-3">{{ __('Klient') }}</p>
+            <p class="font-display text-lg font-semibold text-ink dark:text-white">{{ $invoice->client->name }}</p>
+            <div class="mt-1 space-y-0.5 text-sm text-gray-600 dark:text-gray-300">
+                @if ($invoice->client->address_street)
+                    <p>{{ $invoice->client->address_street }}</p>
+                @endif
+                @if ($invoice->client->address_city || $invoice->client->address_zip)
+                    <p>{{ $invoice->client->address_zip }} {{ $invoice->client->address_city }}</p>
+                @endif
+                @if ($invoice->client->ico)
+                    <p>{{ __('IČO') }}: {{ $invoice->client->ico }}</p>
+                @endif
+            </div>
         </div>
 
-        <div class="text-sm space-y-1">
-            <div class="flex justify-between sm:justify-end sm:gap-8">
-                <span class="text-gray-500">{{ __('Vystaveno') }}</span>
-                <span class="text-gray-900 dark:text-gray-100">{{ $invoice->issue_date->format('d.m.Y') }}</span>
+        <dl class="card-soft grid grid-cols-2 gap-x-6 gap-y-4 p-6 text-sm">
+            <div>
+                <dt class="eyebrow">{{ __('Vystaveno') }}</dt>
+                <dd class="mt-1.5 font-semibold tabular-nums text-ink dark:text-white">{{ $invoice->issue_date->format('d.m.Y') }}</dd>
             </div>
-            <div class="flex justify-between sm:justify-end sm:gap-8">
-                <span class="text-gray-500">{{ __('Splatnost') }}</span>
-                <span class="text-gray-900 dark:text-gray-100">{{ $invoice->due_date->format('d.m.Y') }}</span>
+            <div>
+                <dt class="eyebrow">{{ __('Splatnost') }}</dt>
+                <dd class="mt-1.5 font-semibold tabular-nums text-ink dark:text-white">{{ $invoice->due_date->format('d.m.Y') }}</dd>
             </div>
             @if ($invoice->paid_date)
-                <div class="flex justify-between sm:justify-end sm:gap-8">
-                    <span class="text-gray-500">{{ __('Zaplaceno') }}</span>
-                    <span class="text-gray-900 dark:text-gray-100">{{ $invoice->paid_date->format('d.m.Y') }}</span>
+                <div>
+                    <dt class="eyebrow">{{ __('Zaplaceno') }}</dt>
+                    <dd class="mt-1.5 font-semibold tabular-nums text-ink dark:text-white">{{ $invoice->paid_date->format('d.m.Y') }}</dd>
                 </div>
             @endif
             @if ($invoice->variable_symbol)
-                <div class="flex justify-between sm:justify-end sm:gap-8">
-                    <span class="text-gray-500">{{ __('VS') }}</span>
-                    <span class="text-gray-900 dark:text-gray-100">{{ $invoice->variable_symbol }}</span>
+                <div>
+                    <dt class="eyebrow">{{ __('VS') }}</dt>
+                    <dd class="mt-1.5 font-semibold tabular-nums text-ink dark:text-white">{{ $invoice->variable_symbol }}</dd>
                 </div>
             @endif
-        </div>
+        </dl>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
-            <thead class="text-xs uppercase text-gray-500 dark:text-gray-400 border-b dark:border-gray-700">
+    <div class="-mx-6 overflow-x-auto sm:-mx-8">
+        <table class="data-table">
+            <thead>
                 <tr>
-                    <th class="py-2 pr-2">{{ __('Popis') }}</th>
-                    <th class="py-2 pr-2 text-right">{{ __('Množství') }}</th>
-                    <th class="py-2 pr-2 text-right">{{ __('Cena/MJ') }}</th>
-                    <th class="py-2 pr-2 text-right">{{ __('DPH %') }}</th>
-                    <th class="py-2 pr-2 text-right">{{ __('Celkem') }}</th>
+                    <th>{{ __('Popis') }}</th>
+                    <th class="text-right">{{ __('Množství') }}</th>
+                    <th class="text-right">{{ __('Cena/MJ') }}</th>
+                    <th class="text-right">{{ __('DPH %') }}</th>
+                    <th class="text-right">{{ __('Celkem') }}</th>
                 </tr>
             </thead>
-            <tbody class="divide-y dark:divide-gray-700">
+            <tbody>
                 @foreach ($invoice->items as $item)
                     <tr>
-                        <td class="py-2 pr-2">{{ $item->description }}</td>
-                        <td class="py-2 pr-2 text-right">{{ rtrim(rtrim((string) $item->quantity, '0'), '.') ?: '0' }} {{ $item->unit }}</td>
-                        <td class="py-2 pr-2 text-right">{{ number_format((float) $item->unit_price, 2, ',', ' ') }}</td>
-                        <td class="py-2 pr-2 text-right">{{ (float) $item->vat_rate }}%</td>
-                        <td class="py-2 pr-2 text-right">{{ number_format($item->lineTotal(), 2, ',', ' ') }}</td>
+                        <td class="text-ink dark:text-gray-100">{{ $item->description }}</td>
+                        <td class="num">{{ rtrim(rtrim((string) $item->quantity, '0'), '.') ?: '0' }} {{ $item->unit }}</td>
+                        <td class="num">{{ number_format((float) $item->unit_price, 2, ',', ' ') }}</td>
+                        <td class="num">{{ (float) $item->vat_rate }}%</td>
+                        <td class="num strong">{{ number_format($item->lineTotal(), 2, ',', ' ') }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -146,32 +138,32 @@ new class extends Component
     </div>
 
     <div class="flex justify-end">
-        <dl class="w-full max-w-xs space-y-1 text-sm">
-            <div class="flex justify-between">
-                <dt class="text-gray-500">{{ __('Základ') }}</dt>
-                <dd class="text-gray-900 dark:text-gray-100">{{ number_format((float) $invoice->subtotal, 2, ',', ' ') }} {{ $invoice->currency }}</dd>
+        <dl class="card-dark w-full max-w-sm space-y-2 p-6 text-sm">
+            <div class="relative flex justify-between">
+                <dt class="text-brand-200">{{ __('Základ') }}</dt>
+                <dd class="tabular-nums text-white">{{ number_format((float) $invoice->subtotal, 2, ',', ' ') }} {{ $invoice->currency }}</dd>
             </div>
-            <div class="flex justify-between">
-                <dt class="text-gray-500">{{ __('DPH') }}</dt>
-                <dd class="text-gray-900 dark:text-gray-100">{{ number_format((float) $invoice->vat_total, 2, ',', ' ') }} {{ $invoice->currency }}</dd>
+            <div class="relative flex justify-between">
+                <dt class="text-brand-200">{{ __('DPH') }}</dt>
+                <dd class="tabular-nums text-white">{{ number_format((float) $invoice->vat_total, 2, ',', ' ') }} {{ $invoice->currency }}</dd>
             </div>
-            <div class="flex justify-between font-semibold text-base border-t dark:border-gray-700 pt-1">
-                <dt>{{ __('Celkem') }}</dt>
-                <dd>{{ number_format((float) $invoice->total, 2, ',', ' ') }} {{ $invoice->currency }}</dd>
+            <div class="relative mt-2 flex items-end justify-between border-t border-white/15 pt-4">
+                <dt class="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-200">{{ __('Celkem') }}</dt>
+                <dd class="font-display text-2xl font-semibold tracking-tight tabular-nums text-white">{{ number_format((float) $invoice->total, 2, ',', ' ') }} {{ $invoice->currency }}</dd>
             </div>
         </dl>
     </div>
 
     @if ($invoice->note)
         <div>
-            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">{{ __('Poznámka') }}</h3>
-            <p class="text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line">{{ $invoice->note }}</p>
+            <p class="eyebrow mb-2">{{ __('Poznámka') }}</p>
+            <p class="whitespace-pre-line text-sm text-gray-600 dark:text-gray-300">{{ $invoice->note }}</p>
         </div>
     @endif
 
     <div>
-        <a href="{{ route('invoices.index') }}" wire:navigate class="text-sm text-gray-600 dark:text-gray-400 hover:underline">
-            {{ __('Zpět na seznam') }}
+        <a href="{{ route('invoices.index') }}" wire:navigate class="link-muted">
+            &larr; {{ __('Zpět na seznam') }}
         </a>
     </div>
 </div>

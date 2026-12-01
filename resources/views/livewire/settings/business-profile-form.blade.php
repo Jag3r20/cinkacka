@@ -81,97 +81,101 @@ new class extends Component
 
 <form wire:submit="save" class="space-y-6">
     @if (session('status'))
-        <div class="text-sm text-green-600">{{ session('status') }}</div>
+        <div class="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+            {{ session('status') }}
+        </div>
     @endif
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div class="sm:col-span-2">
             <x-input-label for="name" :value="__('Název firmy / jméno OSVČ')" />
-            <x-text-input wire:model="name" id="name" class="block mt-1 w-full" type="text" required />
+            <x-text-input wire:model="name" id="name" class="block mt-1.5 w-full" type="text" required />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="ico" :value="__('IČO')" />
-            <x-text-input wire:model="ico" id="ico" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="ico" id="ico" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('ico')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="dic" :value="__('DIČ')" />
-            <x-text-input wire:model="dic" id="dic" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="dic" id="dic" class="block mt-1.5 w-full" type="text" />
             <x-input-error :messages="$errors->get('dic')" class="mt-2" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="address_street" :value="__('Ulice a číslo')" />
-            <x-text-input wire:model="address_street" id="address_street" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_street" id="address_street" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="address_city" :value="__('Město')" />
-            <x-text-input wire:model="address_city" id="address_city" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_city" id="address_city" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="address_zip" :value="__('PSČ')" />
-            <x-text-input wire:model="address_zip" id="address_zip" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_zip" id="address_zip" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="address_country" :value="__('Země')" />
-            <x-text-input wire:model="address_country" id="address_country" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="address_country" id="address_country" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('E-mail')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" />
+            <x-text-input wire:model="email" id="email" class="block mt-1.5 w-full" type="email" />
         </div>
 
         <div>
             <x-input-label for="phone" :value="__('Telefon')" />
-            <x-text-input wire:model="phone" id="phone" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="phone" id="phone" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="website" :value="__('Web')" />
-            <x-text-input wire:model="website" id="website" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="website" id="website" class="block mt-1.5 w-full" type="text" />
         </div>
 
-        <div class="sm:col-span-2 border-t dark:border-gray-700 pt-4">
+        <div class="sm:col-span-2 border-t border-gray-100 pt-5 dark:border-night-line">
             <x-input-label for="bank_account_number" :value="__('Číslo účtu')" />
-            <x-text-input wire:model="bank_account_number" id="bank_account_number" class="block mt-1 w-full" type="text" placeholder="123456789/0100" />
+            <x-text-input wire:model="bank_account_number" id="bank_account_number" class="block mt-1.5 w-full" type="text" placeholder="123456789/0100" />
         </div>
 
         <div>
             <x-input-label for="bank_iban" :value="__('IBAN')" />
-            <x-text-input wire:model="bank_iban" id="bank_iban" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="bank_iban" id="bank_iban" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="bank_swift" :value="__('SWIFT/BIC')" />
-            <x-text-input wire:model="bank_swift" id="bank_swift" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="bank_swift" id="bank_swift" class="block mt-1.5 w-full" type="text" />
         </div>
 
-        <div class="border-t dark:border-gray-700 pt-4">
+        <div class="border-t border-gray-100 pt-5 dark:border-night-line">
             <x-input-label for="default_due_days" :value="__('Výchozí splatnost (dní)')" />
-            <x-text-input wire:model="default_due_days" id="default_due_days" class="block mt-1 w-full" type="number" min="0" />
+            <x-text-input wire:model="default_due_days" id="default_due_days" class="block mt-1.5 w-full" type="number" min="0" />
             <x-input-error :messages="$errors->get('default_due_days')" class="mt-2" />
         </div>
 
-        <div class="border-t dark:border-gray-700 pt-4">
+        <div class="border-t border-gray-100 pt-5 dark:border-night-line">
             <x-input-label for="default_currency" :value="__('Výchozí měna')" />
-            <x-text-input wire:model="default_currency" id="default_currency" class="block mt-1 w-full" type="text" maxlength="3" />
+            <x-text-input wire:model="default_currency" id="default_currency" class="block mt-1.5 w-full" type="text" maxlength="3" />
             <x-input-error :messages="$errors->get('default_currency')" class="mt-2" />
         </div>
 
         <div class="sm:col-span-2">
-            <label class="inline-flex items-center">
-                <input type="checkbox" wire:model="is_vat_payer" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
-                <span class="ms-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Jsem plátce DPH') }}</span>
+            <label class="inline-flex items-center gap-2.5">
+                <input type="checkbox" wire:model="is_vat_payer" class="h-4 w-4 rounded border-gray-300 text-brand-500 focus:ring-brand-500 dark:border-night-line dark:bg-night dark:focus:ring-offset-night-surface">
+                <span class="text-sm text-gray-600 dark:text-gray-300">{{ __('Jsem plátce DPH') }}</span>
             </label>
         </div>
     </div>
 
-    <x-primary-button>{{ __('Uložit') }}</x-primary-button>
+    <div class="border-t border-gray-100 pt-6 dark:border-night-line">
+        <x-primary-button>{{ __('Uložit') }}</x-primary-button>
+    </div>
 </form>

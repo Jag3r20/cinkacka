@@ -128,107 +128,104 @@ new class extends Component
 }; ?>
 
 <form wire:submit="save" class="space-y-6" enctype="multipart/form-data">
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div class="sm:col-span-2">
             <x-input-label for="supplier_name" :value="__('Dodavatel')" />
-            <x-text-input wire:model="supplier_name" id="supplier_name" class="block mt-1 w-full" type="text" required autofocus />
+            <x-text-input wire:model="supplier_name" id="supplier_name" class="block mt-1.5 w-full" type="text" required autofocus />
             <x-input-error :messages="$errors->get('supplier_name')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="supplier_ico" :value="__('IČO')" />
-            <x-text-input wire:model="supplier_ico" id="supplier_ico" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="supplier_ico" id="supplier_ico" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="supplier_dic" :value="__('DIČ')" />
-            <x-text-input wire:model="supplier_dic" id="supplier_dic" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="supplier_dic" id="supplier_dic" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="number" :value="__('Číslo dokladu')" />
-            <x-text-input wire:model="number" id="number" class="block mt-1 w-full" type="text" />
+            <x-text-input wire:model="number" id="number" class="block mt-1.5 w-full" type="text" />
         </div>
 
         <div>
             <x-input-label for="category" :value="__('Kategorie')" />
-            <x-text-input wire:model="category" id="category" class="block mt-1 w-full" type="text" placeholder="např. Marketing, Software, Materiál" />
+            <x-text-input wire:model="category" id="category" class="block mt-1.5 w-full" type="text" placeholder="např. Marketing, Software, Materiál" />
         </div>
 
         <div>
             <x-input-label for="issue_date" :value="__('Datum vystavení')" />
-            <x-text-input wire:model="issue_date" id="issue_date" class="block mt-1 w-full" type="date" required />
+            <x-text-input wire:model="issue_date" id="issue_date" class="block mt-1.5 w-full" type="date" required />
             <x-input-error :messages="$errors->get('issue_date')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="due_date" :value="__('Datum splatnosti')" />
-            <x-text-input wire:model="due_date" id="due_date" class="block mt-1 w-full" type="date" />
+            <x-text-input wire:model="due_date" id="due_date" class="block mt-1.5 w-full" type="date" />
         </div>
 
-        <div class="sm:col-span-2 grid grid-cols-3 gap-4 border-t dark:border-gray-700 pt-4">
+        <div class="sm:col-span-2 grid grid-cols-3 gap-4 border-t border-gray-100 pt-5 dark:border-night-line">
             <div>
                 <x-input-label for="amount_without_vat" :value="__('Základ daně')" />
-                <input type="number" step="0.01" wire:model.live="amount_without_vat" id="amount_without_vat"
-                    class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="number" step="0.01" wire:model.live="amount_without_vat" id="amount_without_vat" class="field mt-1.5 w-full">
                 <x-input-error :messages="$errors->get('amount_without_vat')" class="mt-2" />
             </div>
 
             <div>
                 <x-input-label for="vat_rate" :value="__('DPH %')" />
-                <input type="number" step="0.01" wire:model.live="vat_rate" id="vat_rate"
-                    class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="number" step="0.01" wire:model.live="vat_rate" id="vat_rate" class="field mt-1.5 w-full">
             </div>
 
             <div>
                 <x-input-label :value="__('Měna')" />
-                <x-text-input wire:model="currency" class="block mt-1 w-full" type="text" maxlength="3" />
+                <x-text-input wire:model="currency" class="block mt-1.5 w-full" type="text" maxlength="3" />
             </div>
         </div>
 
         <div class="sm:col-span-2 flex justify-end">
-            <dl class="w-full max-w-xs space-y-1 text-sm">
+            <dl class="card-soft w-full max-w-xs space-y-1.5 p-4 text-sm">
                 <div class="flex justify-between">
-                    <dt class="text-gray-500">{{ __('DPH') }}</dt>
-                    <dd class="text-gray-900 dark:text-gray-100">{{ number_format($this->totals['vat'], 2, ',', ' ') }} {{ $currency }}</dd>
+                    <dt class="text-gray-500 dark:text-gray-400">{{ __('DPH') }}</dt>
+                    <dd class="tabular-nums text-ink dark:text-white">{{ number_format($this->totals['vat'], 2, ',', ' ') }} {{ $currency }}</dd>
                 </div>
-                <div class="flex justify-between font-semibold text-base border-t dark:border-gray-700 pt-1">
+                <div class="flex justify-between border-t border-brand-100 pt-1.5 text-base font-semibold dark:border-night-line">
                     <dt>{{ __('Celkem') }}</dt>
-                    <dd>{{ number_format($this->totals['total'], 2, ',', ' ') }} {{ $currency }}</dd>
+                    <dd class="tabular-nums">{{ number_format($this->totals['total'], 2, ',', ' ') }} {{ $currency }}</dd>
                 </div>
             </dl>
         </div>
 
-        <div class="sm:col-span-2 border-t dark:border-gray-700 pt-4">
+        <div class="sm:col-span-2 border-t border-gray-100 pt-5 dark:border-night-line">
             <x-input-label for="attachment" :value="__('Doklad (PDF/obrázek)')" />
 
             @if ($expense?->attachment_path && ! $removeAttachment)
-                <div class="flex items-center gap-3 mt-1 text-sm">
-                    <a href="{{ route('expenses.attachment', $expense) }}" target="_blank" class="text-indigo-600 hover:underline">
+                <div class="mt-1.5 flex items-center gap-4 text-sm">
+                    <a href="{{ route('expenses.attachment', $expense) }}" target="_blank" class="link">
                         {{ __('Stávající doklad') }}
                     </a>
-                    <button type="button" wire:click="$set('removeAttachment', true)" class="text-red-600 hover:underline">
+                    <button type="button" wire:click="$set('removeAttachment', true)" class="row-action-danger">
                         {{ __('Odebrat') }}
                     </button>
                 </div>
             @else
                 <input type="file" wire:model="attachment" id="attachment" accept=".pdf,.jpg,.jpeg,.png"
-                    class="block mt-1 w-full text-sm text-gray-600 dark:text-gray-400">
-                <div wire:loading wire:target="attachment" class="text-sm text-gray-500 mt-1">{{ __('Nahrávám...') }}</div>
+                    class="mt-1.5 block w-full text-sm text-gray-600 file:mr-4 file:rounded-full file:border-0 file:bg-lavender file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100 dark:text-gray-400 dark:file:bg-night-raised dark:file:text-brand-200">
+                <div wire:loading wire:target="attachment" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Nahrávám...') }}</div>
             @endif
             <x-input-error :messages="$errors->get('attachment')" class="mt-2" />
         </div>
 
         <div class="sm:col-span-2">
             <x-input-label for="note" :value="__('Poznámka')" />
-            <textarea wire:model="note" id="note" rows="2"
-                class="block mt-1 w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+            <textarea wire:model="note" id="note" rows="2" class="field mt-1.5 w-full"></textarea>
         </div>
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-5 border-t border-gray-100 pt-6 dark:border-night-line">
         <x-primary-button>{{ __('Uložit') }}</x-primary-button>
-        <a href="{{ route('expenses.index') }}" wire:navigate class="text-sm text-gray-600 dark:text-gray-400 hover:underline">
+        <a href="{{ route('expenses.index') }}" wire:navigate class="link-muted">
             {{ __('Zpět na seznam') }}
         </a>
     </div>
